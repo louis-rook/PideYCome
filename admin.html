@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Pide&Come Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/admin-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+    
+   
+</head>
+
+<body>
+    <div class="d-flex" id="admin-wrapper">
+        <div class="sidebar border-end" id="sidebar-wrapper">
+    <div class="sidebar-heading text-center py-4">
+        <img src="img/logoPyC.png" alt="Logo" width="40" class="me-2">
+        <span class="fs-5 fw-bold sidebar-text">Pide&Come</span>
+    </div>
+    <div class="list-group list-group-flush my-3">
+        <a href="#" class="list-group-item list-group-item-action active" data-view="reportes">
+            <i class="bi bi-graph-up me-2"></i><span class="sidebar-text">Reportes</span>
+        </a>
+        <a href="#" class="list-group-item list-group-item-action" data-view="gestion-menu">
+            <i class="bi bi-journal-text me-2"></i><span class="sidebar-text">Gestión de Menú</span>
+        </a>
+        <a href="#" class="list-group-item list-group-item-action" data-view="gestion-usuarios">
+            <i class="bi bi-people me-2"></i><span class="sidebar-text">Gestión de Usuarios</span>
+        </a>
+        <a href="#" class="list-group-item list-group-item-action" data-view="pedidos">
+            <i class="bi bi-receipt me-2"></i><span class="sidebar-text">Pedidos</span>
+        </a>
+        <a href="login.html" class="list-group-item list-group-item-action text-danger">
+            <i class="bi bi-box-arrow-left me-2"></i><span class="sidebar-text">Cerrar Sesión</span>
+        </a>
+    </div>
+</div>
+
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-transparent py-4 px-4">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-list fs-4 me-3" id="menu-toggle"></i>
+                    <h2 class="fs-2 m-0">Dashboard</h2>
+                </div>
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle second-text fw-bold" href="#" id="navbarDropdown"
+                                role="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-person-circle me-2"></i>Admin
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#">Perfil</a></li>
+                                <li><a class="dropdown-item" href="#">Configuración</a></li>
+                                <li><a class="dropdown-item" href="login.html">Cerrar Sesión</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="container-fluid px-4">
+                <div id="view-reportes" class="admin-view">
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-3">
+                            <div class="card bg-white shadow-sm p-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="fs-1 text-primary me-3"><i class="bi bi-cash-coin"></i></div>
+                                    <div>
+                                        <p class="fs-6 mb-0 text-muted">Ingresos Totales (Semana)</p>
+                                        <h4 class="fs-4 fw-bold mb-0">$ 4.290.000</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-white shadow-sm p-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="fs-1 text-primary me-3"><i class="bi bi-receipt"></i></div>
+                                    <div>
+                                        <p class="fs-6 mb-0 text-muted">Número de Pedidos (Semana)</p>
+                                        <h4 class="fs-4 fw-bold mb-0">156</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-white shadow-sm p-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="fs-1 text-primary me-3"><i class="bi bi-graph-up-arrow"></i></div>
+                                    <div>
+                                        <p class="fs-6 mb-0 text-muted">Ticket Promedio</p>
+                                        <h4 class="fs-4 fw-bold mb-0">$ 27.500</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-white shadow-sm p-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="fs-1 text-primary me-3"><i class="bi bi-people-fill"></i></div>
+                                    <div>
+                                        <p class="fs-6 mb-0 text-muted">Usuarios Activos</p>
+                                        <h4 class="fs-4 fw-bold mb-0">4</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-8">
+                            <div class="card bg-white shadow-sm h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Ventas por Día</h5>
+                                    <canvas id="ventasPorDiaChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-white shadow-sm h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Productos Más Vendidos</h5>
+                                    <canvas id="productosMasVendidosChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <div class="card bg-white shadow-sm h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Métodos de Pago</h5>
+                                    <canvas id="metodosDePagoChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card bg-white shadow-sm h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Pedidos por Hora</h5>
+                                    <canvas id="pedidosPorHoraChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="card bg-white shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title">Últimos Pedidos</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover align-middle">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>ID Pedido</th>
+                                                    <th>Cliente</th>
+                                                    <th>Total</th>
+                                                    <th>Estado</th>
+                                                    <th>Método de Pago</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>#1028</td>
+                                                    <td>Pedro Perez</td>
+                                                    <td>$17.000</td>
+                                                    <td><span class="badge bg-success">Entregado</span></td>
+                                                    <td>Efectivo</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>#1027</td>
+                                                    <td>Maria Jose</td>
+                                                    <td>$23.000</td>
+                                                    <td><span class="badge bg-info text-dark">Listo para entregar</span>
+                                                    </td>
+                                                    <td>Datafono</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>#1026</td>
+                                                    <td>Luis Fernandez</td>
+                                                    <td>$26.000</td>
+                                                    <td><span class="badge text-white"
+                                                            style="background-color: #fd7e14;">En preparación</span>
+                                                    </td>
+                                                    <td>Transferencia</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="view-gestion-menu" class="admin-view d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="fs-4 mb-0">Gestión de Productos</h3>
+                        <button id="btn-add-product" class="btn btn-primary" data-bs-toggle="modal"
+                            data-bs-target="#productAdminModal">
+                            <i class="bi bi-plus-lg me-2"></i>Añadir Producto
+                        </button>
+                    </div>
+                    <div class="col">
+                        <div class="table-responsive">
+                            <table class="table bg-white rounded shadow-sm table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col" width="100">Imagen</th>
+                                        <th scope="col">Nombre</th>
+                                        <th scope="col">Categoría</th>
+                                        <th scope="col">Precio</th>
+                                        <th scope="col">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="product-table-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="view-gestion-usuarios" class="admin-view d-none">
+                <!-- Vista Gestión de Usuarios -->
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="fs-4 mb-0">Gestión de Usuarios</h3>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserAdminModal">
+                        <i class="bi bi-person-plus-fill me-2"></i>Añadir Usuario
+                    </button>
+                </div>
+                <div class="col">
+                    <div class="table-responsive">
+                        <table class="table bg-white rounded shadow-sm table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col">Usuario</th>
+                                    <th scope="col">Correo Electrónico</th>
+                                    <th scope="col">Cargo</th>
+                                    <th scope="col">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="user-table-body">
+                                <!-- Fila de Ejemplo 1 -->
+                                <tr>
+                                    <td>admin_user</td>
+                                    <td>admin@pidecome.com</td>
+                                    <td><span class="badge bg-success">Administrador</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary"><i
+                                                class="bi bi-pencil-square"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger"><i
+                                                class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <!-- Fila de Ejemplo 2 -->
+                                <tr>
+                                    <td>chef_juan</td>
+                                    <td>cocina@pidecome.com</td>
+                                    <td><span class="badge bg-warning text-dark">Cocinero</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary"><i
+                                                class="bi bi-pencil-square"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger"><i
+                                                class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <!-- Fila de Ejemplo 3 -->
+                                <tr>
+                                    <td>caja_ana</td>
+                                    <td>ventas@pidecome.com</td>
+                                    <td><span class="badge bg-info text-dark">Mesero/Cajero</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary"><i
+                                                class="bi bi-pencil-square"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger"><i
+                                                class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="view-pedidos" class="admin-view d-none">
+                <h3 class="fs-4 mb-3">Gestión de Pedidos en Tiempo Real</h3>
+
+                <div class="kanban-board">
+                    <div class="kanban-column">
+                        <div class="kanban-column-header bg-warning text-dark">
+                            <i class="bi bi-hourglass-split me-2"></i>Por Confirmar
+                        </div>
+                        <div class="kanban-column-body" id="col-por-confirmar"></div>
+                    </div>
+
+                    <div class="kanban-column">
+                        <div class="kanban-column-header bg-primary text-white">
+                            <i class="bi bi-fire me-2"></i>En Cocina
+                        </div>
+                        <div class="kanban-column-body" id="col-en-cocina"></div>
+                    </div>
+
+                    <div class="kanban-column">
+                        <div class="kanban-column-header bg-info text-dark">
+                            <i class="bi bi-box-seam me-2"></i>Listos para Entregar
+                        </div>
+                        <div class="kanban-column-body" id="col-listos"></div>
+                    </div>
+
+                    <div class="kanban-column">
+                        <div class="kanban-column-header bg-success text-white">
+                            <i class="bi bi-check2-circle me-2"></i>Entregados
+                        </div>
+                        <div class="kanban-column-body" id="col-entregados"></div>
+                    </div>
+
+                    <div class="kanban-column">
+                        <div class="kanban-column-header bg-danger text-white">
+                            <i class="bi bi-x-circle me-2"></i>Cancelados
+                        </div>
+                        <div class="kanban-column-body" id="col-cancelados"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="modal fade" id="productAdminModal" tabindex="-1" aria-labelledby="productAdminModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productAdminModalLabel">Añadir Producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="product-form">
+                        <input type="hidden" id="product-id">
+
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="mb-3">
+                                    <label for="product-name" class="form-label">Nombre del Producto</label>
+                                    <input type="text" class="form-control" id="product-name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="product-description" class="form-label">Descripción</label>
+                                    <textarea class="form-control" id="product-description" rows="3"
+                                        required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="product-ingredients" class="form-label">Ingredientes</label>
+                                    <textarea class="form-control" id="product-ingredients" rows="2"
+                                        required></textarea>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="product-category" class="form-label">Categoría</label>
+                                    <select class="form-select" id="product-category" required>
+                                        <option value="">Seleccionar...</option>
+                                        <option value="desayunos">Desayunos</option>
+                                        <option value="platos-principales">Platos Principales</option>
+                                        <option value="bebidas">Bebidas</option>
+                                        <option value="postres">Postres</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="product-price" class="form-label">Precio</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text">$</span>
+                                        <input type="number" class="form-control" id="product-price" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="product-image" class="form-label">Ruta de Imagen (ej:
+                                        img/nuevo.jpg)</label>
+                                    <input class="form-control" type="text" id="product-image" required>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btn-save-product">Guardar Cambios</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar/Editar Usuario con Pasos -->
+    <div class="modal fade" id="addUserAdminModal" tabindex="-1" aria-labelledby="addUserAdminModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addUserAdminModalLabel">Añadir Nuevo Usuario</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="user-form">
+                        <!-- Paso 1: Información Personal (Tercero) -->
+                        <div class="modal-step" data-step="1">
+                            <h6 class="mb-3">Paso 1: Información Personal</h6>
+                            <div class="row g-3">
+                                <div class="col-md-12">
+                                    <label for="user-nombre" class="form-label">Nombre Completo</label>
+                                    <input type="text" class="form-control" id="user-nombre" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="user-tipodoc" class="form-label">Tipo de Documento</label>
+                                    <select class="form-select" id="user-tipodoc">
+                                        <option>Cédula de Ciudadanía</option>
+                                        <option>Cédula de Extranjería</option>
+                                        <option>Pasaporte</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="user-numdoc" class="form-label">Número de Documento</label>
+                                    <input type="text" class="form-control" id="user-numdoc" required>
+                                </div>
+                                <div class="col-md-12">
+                                    <label for="user-direccion" class="form-label">Dirección</label>
+                                    <input type="text" class="form-control" id="user-direccion">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="user-telefono" class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control" id="user-telefono" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="user-email" class="form-label">Correo Electrónico</label>
+                                    <input type="email" class="form-control" id="user-email" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Paso 2: Datos de Empleado y Usuario -->
+                        <div class="modal-step d-none" data-step="2">
+                            <h6 class="mb-3">Paso 2: Datos de Acceso</h6>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="user-cargo" class="form-label">Cargo</label>
+                                    <select class="form-select" id="user-cargo" required>
+                                        <option value="">Seleccionar...</option>
+                                        <option value="1">Administrador</option>
+                                        <option value="2">Cocinero</option>
+                                        <option value="3">Mesero/Cajero</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="user-username" class="form-label">Nombre de Usuario</label>
+                                    <input type="text" class="form-control" id="user-username" required>
+                                </div>
+                                <div class="col-md-12">
+                                    <label for="user-password" class="form-label">Contraseña</label>
+                                    <input type="password" class="form-control" id="user-password" required>
+                                    <small class="form-text text-muted">La contraseña debe tener al menos 8
+                                        caracteres.</small>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="btn-prev-user"
+                        style="display: none;">Anterior</button>
+                    <button type="button" class="btn btn-primary" id="btn-next-user">Siguiente</button>
+                    <button type="button" class="btn btn-success" id="btn-finish-user"
+                        style="display: none;">Finalizar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

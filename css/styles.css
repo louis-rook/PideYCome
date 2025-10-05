@@ -1,0 +1,243 @@
+:root {
+    --bs-primary-rgb: 255, 109, 34;
+    /* Color naranja principal */
+    --bs-primary: #ff6d22;
+}
+
+/* Ajustes para el botón principal y enlaces */
+.btn-primary {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
+.btn-primary:hover {
+    background-color: #e65c19;
+    border-color: #e65c19;
+}
+
+.link-primary {
+    color: var(--bs-primary) !important;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.link-primary:hover {
+    color: #e65c19 !important;
+}
+
+/* --- Sección Hero --- */
+.hero-section {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('../img/Fondo.jpg');
+    height: 55vh;
+    /* Altura de la sección*/
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: white;
+}
+
+/* Título principal del Hero */
+.titulo-hero {
+    font-family: "Playfair Display", serif; /* Fuente principal para Pide y Come */
+    font-size: 4.5rem; /* Aumentamos un poco el tamaño */
+    font-weight: bold;
+}
+
+/* Estilo específico para el '&' */
+.titulo-hero .fuenteY {
+    font-family: "Libre Baskerville", serif;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--bs-primary); /* Usamos la variable de color naranja */
+}
+
+.hero-section p {
+    font-size: 1.25rem;
+}
+
+.hero-section h1 {
+    font-size: 4rem;
+    /* Tamaño del texto principal */
+    font-weight: bold;
+    
+}
+
+.hero-section p {
+    font-size: 1.25rem;
+}
+
+/* --- Sección Menú --- */
+.menu-card {
+    border: 1px solid #eee;
+    border-radius: 1rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.menu-card .icon {
+    font-size: 2.5rem;
+    /* Tamaño de los íconos */
+    color: var(--bs-primary);
+}
+
+/* --- Footer --- */
+.footer-dark {
+    background-color: #212529;
+    /* Un color oscuro estándar */
+}
+
+.footer-dark a {
+    color: #adb5bd;
+    text-decoration: none;
+}
+
+.footer-dark a:hover {
+    color: white;
+}
+
+.footer-dark ul {
+    list-style: none;
+    padding: 0;
+}
+
+.social-icon {
+    font-size: 1.75rem; 
+    text-decoration: none; 
+    margin-right: 15px; 
+    transition: transform 0.2s ease-in-out; 
+    display: inline-block; 
+}
+
+.footer-dark .icon-facebook { 
+    color: #1877F2; 
+}
+
+.footer-dark .icon-whatsapp { 
+    color: #25D366; 
+}
+
+.footer-dark .icon-instagram { 
+    color: #E4405F;
+}
+
+.social-icon:hover {
+    color: #ffffff; 
+    transform: translateY(-3px);
+}
+
+/* --- Estilos para la página de Menú --- */
+
+/* Filtros */
+.btn-filtro.active {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: white;
+}
+
+/* Tarjeta de Producto */
+.product-card {
+    border: 1px solid #eee;
+    border-radius: 1rem;
+    overflow: hidden; /* Para que los overlays no se salgan */
+    transition: transform 0.2s, box-shadow 0.2s;
+    background-color: #f8f9fa; /* Un fondo muy claro */
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.1);
+}
+.product-card .card-img-top-wrapper {
+    position: relative;
+}
+.product-card .card-img-top {
+    border-radius: 1rem 1rem 0 0;
+}
+
+/* Overlays en la tarjeta */
+.product-card .price-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(255, 109, 34, 0.9); /* Naranja semi-transparente */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 50px;
+    font-weight: bold;
+}
+.product-card .heart-icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #333;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+.product-card .add-icon {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: var(--bs-primary);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.product-card .add-icon:hover {
+    background-color: #e65c19;
+}
+
+body {
+    background-color: #f8f9fa;
+    /* Un fondo gris muy claro */
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 1.5rem;
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+}
+
+.logo-circle {
+    width: 60px;
+    height: 60px;
+    background-color: var(--bs-primary);
+    color: white;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Estilos para la página de pago */
+.summary-box {
+    border: 1px solid #dee2e6;
+}
